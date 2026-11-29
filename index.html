@@ -12,8 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <style>
 /* =====================================================================
    رفيق الزراعة | AgriLearn — نظام التصميم الكامل
@@ -98,7 +96,62 @@ header{position:fixed;inset-inline:0;top:0;z-index:900;height:var(--header-h);ba
 button.chip:hover{border-color:var(--mint);color:var(--text)}
 .chip.active{background:var(--grad-main);color:#fff;border-color:transparent;box-shadow:var(--glow)}
 
-/* ---------- 5) الهيرو ---------- */
+/* ---------- 5) مكتبة الكورسات ---------- */
+.courses-toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.courses-search{position:relative}
+.courses-search i{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.courses-search input{width:100%;padding:14px 46px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;font-size:15px;font-weight:700;transition:border-color .25s}
+.courses-search input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.courses-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.cat-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:800;color:var(--muted);transition:.22s;white-space:nowrap}
+.cat-chip i{font-size:12px}
+.cat-chip .cnt{font-size:11px;background:var(--mint-soft);color:var(--mint);padding:1px 8px;border-radius:99px;font-weight:900}
+.cat-chip:hover{border-color:var(--border-strong);color:var(--text)}
+.cat-chip.active{background:var(--grad-main);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.cat-chip.active .cnt{background:rgba(255,255,255,.2);color:#fff}
+@media(max-width:699px){
+  .cat-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .cat-chips::-webkit-scrollbar{display:none}
+  .cat-chip{flex-shrink:0}
+  .lang-seg{margin-inline-start:0}
+}
+.lang-seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--border);background:var(--card);margin-inline-start:auto}
+.lang-seg button{padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:800;color:var(--muted);transition:.22s}
+.lang-seg button.active{background:var(--mint);color:#04241A}
+.courses-count{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:16px}
+.courses-count b{color:var(--gold)}
+.courses-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.courses-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.courses-grid{grid-template-columns:repeat(3,1fr)}}
+.course-card{position:relative;display:flex;flex-direction:column;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;transition:transform .25s,box-shadow .25s,border-color .25s;content-visibility:auto;contain-intrinsic-size:auto 190px}
+.course-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:var(--shadow)}
+.course-card::before{content:'';position:absolute;inset-inline-start:0;top:16px;bottom:16px;width:3.5px;border-radius:99px;background:var(--cc,var(--mint));opacity:.85}
+.cc-top{display:flex;align-items:center;gap:8px}
+.cc-ic{width:44px;height:44px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;font-size:18px;color:var(--cc,var(--mint));background:color-mix(in srgb,var(--cc,var(--mint)) 15%,transparent);border:1px solid color-mix(in srgb,var(--cc,var(--mint)) 35%,transparent)}
+.cc-badges{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.cc-badge{font-size:10.5px;font-weight:900;padding:3px 10px;border-radius:99px}
+.cc-badge.ar{background:var(--mint-soft);color:var(--mint);border:1px solid var(--border-strong)}
+.cc-badge.en{background:rgba(148,163,184,.14);color:#94A3B8;border:1px solid rgba(148,163,184,.3)}
+.cc-badge.free{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(255,193,7,.35)}
+.cc-title{font-size:16.5px;font-weight:900;line-height:1.45}
+.cc-en{font-size:12px;color:var(--muted);font-weight:700;margin-top:-6px;direction:ltr;text-align:right}
+.cc-note{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.cc-note i{color:var(--gold);font-size:11px}
+.cc-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--border)}
+.cc-provider{font-size:12px;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.cc-provider::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cc,var(--mint))}
+.cc-open{margin-inline-start:auto;font-size:12.5px;font-weight:900;color:var(--mint);display:inline-flex;align-items:center;gap:6px;transition:.22s}
+.course-card:hover .cc-open{color:var(--gold);transform:translateX(-3px)}
+.cc-link{position:absolute;inset:0;border-radius:18px;z-index:1}
+.cc-save{width:32px;height:32px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-size:14px;color:var(--muted);border:1px solid var(--border);background:transparent;transition:.22s}
+.cc-save:hover{color:var(--danger);border-color:var(--danger)}
+.cc-save.on{color:var(--danger);border-color:var(--danger);background:rgba(239,68,68,.1)}
+.courses-empty{display:none;text-align:center;padding:44px 20px;border:1px dashed var(--border-strong);border-radius:18px;color:var(--muted);font-weight:800}
+.courses-empty.show{display:block}
+.courses-empty button{margin-top:12px}
+
+/* ---------- 6) الهيرو ---------- */
 .hero{padding:calc(var(--header-h) + 46px) 0 48px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 320px at 85% -10%,rgba(32,201,151,.16),transparent 70%),radial-gradient(520px 300px at 8% 18%,rgba(255,193,7,.08),transparent 70%)}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:float 9s ease-in-out infinite}
@@ -118,7 +171,7 @@ button.chip:hover{border-color:var(--mint);color:var(--text)}
 @media(min-width:992px){.hero-visual{display:block}}
 .dash-card{background:var(--card);border:1px solid var(--border-strong);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
 .dash-head{display:flex;gap:9px;align-items:center;font-weight:800;font-size:13.5px;margin-bottom:14px}
-.live-dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 1.8s infinite}
+
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
 .dash-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--border)}
 .dash-row>i{width:36px;height:36px;border-radius:11px;background:var(--mint-soft);color:var(--mint);display:grid;place-items:center;flex-shrink:0}
@@ -157,20 +210,9 @@ button.chip:hover{border-color:var(--mint);color:var(--text)}
 .section-head h2{font-size:clamp(24px,4.5vw,34px);font-weight:900}
 .section-head p{color:var(--muted);margin-top:8px}
 
-/* ---------- 7) قسم الكورسات (حالة فارغة أنيقة) ---------- */
-.dept-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
-.dept-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:13.5px;font-weight:700;color:var(--muted);opacity:.9}
-.dept-chip i{color:var(--mint)}
-.dept-chip .soon{font-size:10.5px;background:var(--gold-soft);color:var(--gold);padding:2px 9px;border-radius:99px;border:1px solid rgba(255,193,7,.35)}
-.empty-state{max-width:580px;margin:0 auto;text-align:center;padding:52px 26px;position:relative;overflow:hidden}
-.empty-state::before{content:'';position:absolute;inset:0;background:radial-gradient(420px 200px at 50% 0%,rgba(32,201,151,.12),transparent 70%);pointer-events:none}
-.empty-icon{width:92px;height:92px;margin:0 auto 20px;border-radius:28px;background:var(--grad-main);display:grid;place-items:center;font-size:38px;color:#fff;box-shadow:var(--glow);animation:bob 3.2s ease-in-out infinite;position:relative}
+/* ---------- 7) قسم الكورسات ---------- */
+
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.empty-state h3{font-size:22px;font-weight:900;margin-bottom:10px;position:relative}
-.empty-state p{color:var(--muted);max-width:420px;margin:0 auto 22px;position:relative}
-.empty-features{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px;position:relative}
-.empty-note{font-size:13px;color:var(--muted);margin-top:16px}
-.empty-note a{color:var(--gold);font-weight:800;border-bottom:1px dashed rgba(255,193,7,.5)}
 
 /* ---------- 8) المختبرات الذكية ---------- */
 #labs,#community{background:var(--bg-2)}
@@ -311,21 +353,16 @@ input[type=range]::-moz-range-progress{background:var(--mint);height:7px;border-
 .rv-q{font-weight:800;margin-bottom:6px}
 .rv-a{color:var(--muted);font-size:13.5px;line-height:1.8}
 
-/* ---------- 10) المجتمع ---------- */
+/* ---------- 10) الاقتراحات والتواصل ---------- */
 .community-grid{display:grid;gap:16px}
 @media(min-width:768px){.community-grid{grid-template-columns:repeat(3,1fr)}}
-.post-card{padding:20px;display:flex;flex-direction:column;gap:12px}
-.post-head{display:flex;gap:12px;align-items:center}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--grad-main);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex-shrink:0}
-.post-meta{flex:1;min-width:0}
-.post-meta h4{font-size:14.5px;font-weight:800}
-.post-meta span{font-size:12px;color:var(--muted)}
-.post-tag{font-size:11px;padding:3px 10px;border-radius:99px;background:var(--mint-soft);color:var(--mint);border:1px solid var(--border);width:max-content}
-.post-text{font-size:14.5px}
-.post-foot{display:flex;gap:16px;margin-top:auto}
-.like-btn{display:flex;gap:7px;align-items:center;color:var(--muted);font-weight:800;font-size:13.5px;transition:.2s}
-.like-btn:hover{color:var(--mint)}
-.like-btn.liked{color:var(--gold)}
+.suggest-card{padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sg-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:18px;color:var(--mint);background:var(--mint-soft);border:1px solid var(--border);flex-shrink:0}
+.sg-ic.gold{color:var(--gold);background:var(--gold-soft);border-color:rgba(255,193,7,.3)}
+.sg-ic.blue{color:#38BDF8;background:rgba(56,189,248,.12)}
+.suggest-card h3{font-size:16.5px;font-weight:900}
+.suggest-card p{color:var(--muted);font-size:13.5px;flex:1}
+.suggest-card .btn{margin-top:6px}
 .join-card{grid-column:1/-1;background:linear-gradient(135deg,rgba(15,81,50,.14),rgba(32,201,151,.08));border:1px solid var(--border-strong);border-radius:var(--radius);padding:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .join-card h3{font-size:19px;font-weight:900}
 .join-card p{color:var(--muted);font-size:14px;margin-top:4px}
@@ -355,7 +392,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
 .copyright{text-align:center;color:var(--muted);font-size:13px;padding:18px 14px 24px;border-top:1px solid var(--border)}
 .copyright b{color:var(--gold)}
 
-/* ---------- 12) المساعد الذكي العائم ---------- */
+/* ---------- 12) المساعد الزراعي العائم ---------- */
 .chat-fab{position:fixed;bottom:24px;inset-inline-end:22px;z-index:950;width:60px;height:60px;border-radius:50%;background:var(--grad-main);color:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(32,201,151,.4);transition:.3s}
 .chat-fab:hover{transform:scale(1.08)}
 .chat-fab .ping{position:absolute;top:2px;inset-inline-end:2px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);animation:pulse 2s infinite}
@@ -444,7 +481,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
       <a href="#courses">الكورسات</a>
       <a href="#labs">المختبرات الذكية</a>
       <a href="#quiz">ساحة التحدي</a>
-      <a href="#community">المجتمع</a>
+      <a href="#community">اقترح وشارك</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="soundToggle" aria-label="تشغيل / كتم الصوت"><i class="fa-solid fa-volume-high"></i></button>
@@ -473,9 +510,9 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
       </div>
 
       <div class="hero-visual reveal" aria-hidden="true">
-        <div class="float-chip fc-1"><i class="fa-solid fa-robot"></i> مساعد ذكي 24/7</div>
+        <div class="float-chip fc-1"><i class="fa-solid fa-robot"></i> مساعد زراعي 24/7</div>
         <div class="dash-card">
-          <div class="dash-head"><span class="live-dot"></span> مؤشرات المزرعة — مباشر</div>
+          <div class="dash-head"><i class="fa-solid fa-chart-simple" style="color:var(--mint)"></i> مؤشرات مزرعة — عرض توضيحي</div>
           <div class="dash-row"><i class="fa-solid fa-droplet"></i><div class="dr-info"><span>رطوبة التربة</span><b>68%</b></div><div class="dr-bar"><span style="width:68%"></span></div></div>
           <div class="dash-row"><i class="fa-solid fa-flask"></i><div class="dr-info"><span>النيتروجين المتاح</span><b>جيد</b></div><div class="dr-bar"><span style="width:74%"></span></div></div>
           <div class="dash-row" style="border-bottom:none"><i class="fa-solid fa-temperature-half"></i><div class="dr-info"><span>حرارة الجو</span><b>24°</b></div><div class="dr-bar"><span style="width:55%"></span></div></div>
@@ -483,14 +520,14 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
             <span style="--h:42%"></span><span style="--h:65%"></span><span style="--h:38%"></span><span style="--h:80%"></span><span style="--h:55%"></span><span style="--h:92%"></span><span style="--h:60%"></span>
           </div>
         </div>
-        <div class="float-chip fc-2"><i class="fa-solid fa-bolt"></i> تشخيص فوري للأمراض</div>
+        <div class="float-chip fc-2"><i class="fa-solid fa-flask-vial"></i> مختبرات تفاعلية مجانية</div>
       </div>
     </div>
 
     <div class="container stats-grid reveal">
-      <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-user-graduate"></i></span><b class="stat-num" data-count="12480" data-suffix="+">0</b><span class="stat-label">طالب وزراعي</span></div>
-      <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-robot"></i></span><b class="stat-num" data-count="48200" data-suffix="+">0</b><span class="stat-label">استشارة ذكية</span></div>
-      <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-chart-line"></i></span><b class="stat-num" data-count="97" data-suffix="%">0</b><span class="stat-label">نسبة الرضا</span></div>
+      <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></span><b class="stat-num" data-count="31" data-suffix="">0</b><span class="stat-label">كورس مجاني 100%</span></div>
+      <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-shapes"></i></span><b class="stat-num" data-count="8" data-suffix="">0</b><span class="stat-label">تخصصات علمية</span></div>
+      <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-building-columns"></i></span><b class="stat-num" data-count="19" data-suffix="+">0</b><span class="stat-label">منصة وجامعة عالمية</span></div>
       <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-flask"></i></span><b class="stat-num" data-count="3" data-suffix="">0</b><span class="stat-label">مختبرات تفاعلية</span></div>
     </div>
   </section>
@@ -498,44 +535,44 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
   <!-- شريط الإعلانات المتحرك -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" id="tickerTrack">
-      <span class="tick-item"><i class="fa-solid fa-bullhorn"></i> انضم لبرنامج رفيق الزراعة التعليمي المجاني</span>
+      <span class="tick-item"><i class="fa-solid fa-bullhorn"></i> رفيق الزراعة — منصة تعليمية زراعية مجانية بالكامل وبدون تسجيل</span>
       <span class="tick-item"><i class="fa-solid fa-flask gold"></i> مختبرات جديدة: حاسبة السماد + دورة النيتروجين + تشخيص الأمراض</span>
-      <span class="tick-item"><i class="fa-solid fa-graduation-cap"></i> الكورسات العلمية قيد التجهيز — قريبًا جدًا</span>
-      <span class="tick-item"><i class="fa-solid fa-trophy gold"></i> تحدي الأسبوع: اختبر معلوماتك الزراعية في ساحة التحدي</span>
-      <span class="tick-item"><i class="fa-solid fa-robot"></i> المساعد الذكي «رفيق الزراعة» متاح على مدار الساعة</span>
+      <span class="tick-item"><i class="fa-solid fa-graduation-cap"></i> مكتبة الكورسات 🎓 <b class="tick-cnt">31</b> كورس مجاني من MIT وDuke وFAO ومعارف</span>
+      <span class="tick-item"><i class="fa-solid fa-trophy gold"></i> اختبر معلوماتك الزراعية في ساحة التحدي — مؤقّت ونقاط ومراجعة كاملة</span>
+      <span class="tick-item"><i class="fa-solid fa-robot"></i> المساعد الزراعي الآلي «رفيق الزراعة» متاح على مدار الساعة</span>
     </div>
   </div>
 
-  <!-- ================= قسم الكورسات (قريبًا) ================= -->
+  <!-- ================= قسم الكورسات (مكتبة مجانية) ================= -->
   <section id="courses">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-icon"><i class="fa-solid fa-graduation-cap"></i></span>
         <h2>المركز الأكاديمي — الكورسات</h2>
-        <p>مكتبة دروس علمية متخصصة في أقسام الزراعة المختلفة</p>
+        <p>كورسات مجانية بالعربي والإنجليزي من أفضل الجامعات والمنصات — MIT وDuke وedX وFAO ومعارف — دوس على أي كورس وهيتفتح معاك على طول</p>
       </div>
 
-      <!-- أقسام الكورسات القادمة -->
-      <div class="dept-chips reveal">
-        <span class="dept-chip"><i class="fa-solid fa-bacteria"></i> أحياء دقيقة التربة <span class="soon">قريبًا</span></span>
-        <span class="dept-chip"><i class="fa-solid fa-dna"></i> وراثة المحاصيل <span class="soon">قريبًا</span></span>
-        <span class="dept-chip"><i class="fa-solid fa-shield-virus"></i> أمراض النبات <span class="soon">قريبًا</span></span>
-        <span class="dept-chip"><i class="fa-solid fa-cow"></i> الإنتاج الحيواني <span class="soon">قريبًا</span></span>
-        <span class="dept-chip"><i class="fa-solid fa-tractor"></i> الهندسة الزراعية والري <span class="soon">قريبًا</span></span>
-      </div>
-
-      <!-- حالة فارغة أنيقة: لا تتوفر كورسات حاليًا -->
-      <div class="empty-state card reveal">
-        <div class="empty-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-        <h3>لا تتوفر كورسات حاليًا</h3>
-        <p>بنجهّز مكتبة كورسات علمية متخصصة في كل أقسام الزراعة — ستضاف قريبًا جدًا إن شاء الله 🌱</p>
-        <div class="empty-features">
-          <span class="chip"><i class="fa-solid fa-video"></i> فيديوهات شرح</span>
-          <span class="chip"><i class="fa-solid fa-file-lines"></i> بنك أسئلة</span>
-          <span class="chip"><i class="fa-solid fa-certificate"></i> شهادات إتمام</span>
+      <div class="courses-toolbar reveal">
+        <div class="courses-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="courseSearch" placeholder="دوّر على كورس… (مثال: تربة، genetics، معارف، بيطري)" aria-label="ابحث في الكورسات">
         </div>
-        <button class="btn btn-gold" id="notifyBtn"><i class="fa-solid fa-bell"></i> ابنني لما الكورسات تنزل</button>
-        <div class="empty-note">أو كلّم المصمم مباشرة على واتساب وتابع جديد المنصة — <a href="https://wa.me/201099713432" target="_blank" rel="noopener">Ziad Ashraf</a></div>
+        <div class="courses-filters">
+          <div class="cat-chips" id="catChips" role="group" aria-label="تصفية حسب التخصص"></div>
+          <div class="lang-seg" id="langSeg" role="group" aria-label="تصفية حسب اللغة">
+            <button type="button" data-lang="all" class="active">الكل</button>
+            <button type="button" data-lang="ar">عربي</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="courses-count" id="courseCount"></div>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+
+      <div class="courses-empty" id="coursesEmpty">
+        <div><i class="fa-solid fa-magnifying-glass-minus"></i> مفيش كورسات مطابقة لبحثك — جرّب كلمة تانية أو صفّي الفلاتر</div>
+        <button class="btn btn-outline" id="coursesReset"><i class="fa-solid fa-rotate-right"></i> إعادة ضبط الفلاتر</button>
       </div>
     </div>
   </section>
@@ -724,54 +761,39 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
     </div>
   </section>
 
-  <!-- ================= المجتمع ================= -->
+  <!-- ================= اقتراحات وتواصل ================= -->
   <section id="community">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-icon"><i class="fa-solid fa-users"></i></span>
-        <h2>مجتمع رفيق الزراعة</h2>
-        <p>خبرات حقيقية من طلاب ومزارعين — شارك وتعلم</p>
+        <span class="section-icon"><i class="fa-solid fa-paper-plane"></i></span>
+        <h2>اقترح وشارك</h2>
+        <p>المنصة دي شغل فردي من Ziad Ashraf — رأيك واقتراحاتك بتساعد تطوّر، وكل رسالة بتوصل مباشرة له على واتساب</p>
       </div>
       <div class="community-grid reveal">
-        <div class="post-card card">
-          <div class="post-head">
-            <span class="avatar">أ</span>
-            <div class="post-meta"><h4>أحمد — البحيرة</h4><span>منذ ساعتين</span></div>
-            <span class="post-tag">💧 ري</span>
-          </div>
-          <p class="post-text">تجربتي مع الري بالتنقيط في البيوت المحمية وفّرت لي حوالي 40% من المياه وزوّدت إنتاجية الطماطم. اسألوا أي سؤال 👌</p>
-          <div class="post-foot">
-            <button class="like-btn" data-id="p1" data-base="24"><i class="fa-regular fa-heart"></i><span>24</span></button>
-          </div>
+        <div class="suggest-card card">
+          <span class="sg-ic"><i class="fa-solid fa-graduation-cap"></i></span>
+          <h3>اقترح كورس مجاني</h3>
+          <p>لقيت كورس زراعي مجاني مفيد مش موجود في المكتبة؟ ابعت اللينك وهيتُراجع ويُضاف لقسمه المناسب.</p>
+          <a class="btn btn-outline btn-block" href="https://wa.me/201099713432?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D8%A3%D9%82%D8%AA%D8%B1%D8%AD%20%D8%A5%D8%B6%D8%A7%D9%81%D8%AA%D9%87%20%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%B1%D9%81%D9%8A%D9%82%20%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%3A" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ابعت الكورس</a>
         </div>
-        <div class="post-card card">
-          <div class="post-head">
-            <span class="avatar">س</span>
-            <div class="post-meta"><h4>سارة — المنصورة</h4><span>منذ 5 ساعات</span></div>
-            <span class="post-tag">🌾 محاصيل</span>
-          </div>
-          <p class="post-text">سؤال للخبراء: أفضل موعد لزراعة الطماطم الشتوية في الدلتا؟ وهل أنصح بشتلة معتمدة ولا بذرة؟</p>
-          <div class="post-foot">
-            <button class="like-btn" data-id="p2" data-base="12"><i class="fa-regular fa-heart"></i><span>12</span></button>
-          </div>
+        <div class="suggest-card card">
+          <span class="sg-ic gold"><i class="fa-solid fa-lightbulb"></i></span>
+          <h3>اقترح مختبرًا أو فكرة</h3>
+          <p>عندك فكرة أداة تفاعلية — حاسبة، مختبر، أو اختبار — تحب تلاقيها جوه المنصة؟ شاركها وهيتنفذ قريبًا.</p>
+          <a class="btn btn-outline btn-block" href="https://wa.me/201099713432?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D8%AE%D8%AA%D8%A8%D8%B1%20%D8%A3%D9%88%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D9%84%D8%B1%D9%81%D9%8A%D9%82%20%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%3A" target="_blank" rel="noopener"><i class="fa-solid fa-lightbulb"></i> شارك الفكرة</a>
         </div>
-        <div class="post-card card">
-          <div class="post-head">
-            <span class="avatar">م</span>
-            <div class="post-meta"><h4>محمد — المنيا</h4><span>أمس</span></div>
-            <span class="post-tag">🪨 تربة</span>
-          </div>
-          <p class="post-text">عملت تحليل تربة قبل موسم القمح وطلع النيتروجين ضعيف — استخدمت حاسبة السماد هنا وحددت لي الكميات بالظبط. تجربة ناجحة 🔥</p>
-          <div class="post-foot">
-            <button class="like-btn" data-id="p3" data-base="31"><i class="fa-regular fa-heart"></i><span>31</span></button>
-          </div>
+        <div class="suggest-card card">
+          <span class="sg-ic blue"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          <h3>بلّغ عن مشكلة</h3>
+          <p>لينك كورس مش شغال، أو حاجة مش ظاهرة صح على موبايلك؟ بلّغنا وهيتصلح في أقرب تحديث.</p>
+          <a class="btn btn-outline btn-block" href="https://wa.me/201099713432?text=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%B1%D9%81%D9%8A%D9%82%20%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%3A" target="_blank" rel="noopener"><i class="fa-solid fa-bug"></i> إرسال بلاغ</a>
         </div>
         <div class="join-card">
           <div>
-            <h3>انضم لمجتمعنا على واتساب 🌿</h3>
-            <p>خبرات يومية من مزارعين وطلاب زراعة من كل المحافظات — مجاني 100%</p>
+            <h3>كلم المصمم مباشرة على واتساب 🌿</h3>
+            <p>Ziad Ashraf — للاقتراحات والملاحظات والاستفسارات عن المنصة، بيرد بنفسه</p>
           </div>
-          <a class="btn btn-gold" href="https://wa.me/201099713432?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D8%B1%D9%81%D9%8A%D9%82%20%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> انضم الآن</a>
+          <a class="btn btn-gold" href="https://wa.me/201099713432" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> واتساب مباشر</a>
         </div>
       </div>
     </div>
@@ -800,7 +822,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
           <a href="#courses"><i class="fa-solid fa-graduation-cap"></i> الكورسات</a>
           <a href="#labs"><i class="fa-solid fa-flask-vial"></i> المختبرات الذكية</a>
           <a href="#quiz"><i class="fa-solid fa-trophy"></i> ساحة التحدي</a>
-          <a href="#community"><i class="fa-solid fa-users"></i> المجتمع</a>
+          <a href="#community"><i class="fa-solid fa-paper-plane"></i> اقترح وشارك</a>
         </div>
       </div>
       <div class="footer-col">
@@ -830,14 +852,14 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
   <div class="copyright">© <span id="year">2026</span> رفيق الزراعة AgriLearn — صُنع بكل 💚 بواسطة <b>Ziad Ashraf</b></div>
 </footer>
 
-<!-- ================= المساعد الذكي العائم ================= -->
-<button class="chat-fab" id="chatFab" aria-label="افتح المساعد الذكي"><i class="fa-solid fa-robot"></i><span class="ping"></span></button>
-<aside class="chat-panel" id="chatPanel" role="dialog" aria-label="المساعد الذكي رفيق الزراعة">
+<!-- ================= المساعد الزراعي العائم ================= -->
+<button class="chat-fab" id="chatFab" aria-label="افتح المساعد الزراعي"><i class="fa-solid fa-robot"></i><span class="ping"></span></button>
+<aside class="chat-panel" id="chatPanel" role="dialog" aria-label="المساعد الزراعي رفيق الزراعة">
   <div class="chat-head">
     <span class="bot-av"><i class="fa-solid fa-robot"></i></span>
     <div>
       <h4>رفيق الزراعة</h4>
-      <span class="status"><span class="dot"></span> متصل الآن — يجيب فورًا</span>
+      <span class="status"><span class="dot"></span> مساعد آلي — يجيب فورًا</span>
     </div>
     <button class="hd-btn" id="chatClear" aria-label="مسح المحادثة"><i class="fa-solid fa-trash-can"></i></button>
     <button class="hd-btn" id="chatClose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
@@ -856,8 +878,11 @@ footer{border-top:1px solid var(--border);background:var(--bg-2);padding-top:50p
   <a class="bnav-item" href="#courses" data-target="courses"><i class="fa-solid fa-graduation-cap"></i><span>كورسات</span></a>
   <a class="bnav-item" href="#labs" data-target="labs"><i class="fa-solid fa-flask-vial"></i><span>مختبرات</span></a>
   <a class="bnav-item" href="#quiz" data-target="quiz"><i class="fa-solid fa-trophy"></i><span>تحدي</span></a>
-  <a class="bnav-item" href="#community" data-target="community"><i class="fa-solid fa-users"></i><span>مجتمع</span></a>
+  <a class="bnav-item" href="#community" data-target="community"><i class="fa-solid fa-paper-plane"></i><span>اقتراحات</span></a>
 </nav>
+
+<!-- تحميل غير معطِّل: المكتبات الخارجية تُحمَّل بعد رسم الصفحة لسرعة أعلى -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 
 <script>
 /* =====================================================================
@@ -1321,41 +1346,160 @@ function finishQuiz() {
 }
 refreshBest();
 
-/* ---------- 14) المجتمع: أزرار الإعجاب ---------- */
-$$('.like-btn').forEach(btn => {
-  const id = btn.dataset.id, base = +btn.dataset.base || 0;
-  const sync = () => {
-    const likes = store.get('likes', {});
-    const is = !!likes[id];
-    btn.classList.toggle('liked', is);
-    btn.querySelector('span').textContent = base + (is ? 1 : 0);
-    btn.querySelector('i').className = is ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
-  };
-  btn.addEventListener('click', () => {
-    const likes = store.get('likes', {});
-    likes[id] = !likes[id];
-    store.set('likes', likes);
-    sync(); Sound.click();
+/* ---------- 15) مكتبة الكورسات المجانية ---------- */
+const CATS = {
+  all:       { name: 'الكل',            ic: 'fa-border-all',   color: '#20C997' },
+  bio:       { name: 'أحياء وعلوم أساسية', ic: 'fa-dna',        color: '#20C997' },
+  biochem:   { name: 'كيمياء حيوية',     ic: 'fa-flask-vial',   color: '#14B8A6' },
+  gen:       { name: 'وراثة',           ic: 'fa-code-branch',  color: '#A78BFA' },
+  micro:     { name: 'ميكروبيولوجي',     ic: 'fa-bacteria',     color: '#38BDF8' },
+  soil:      { name: 'تربة ونبات',       ic: 'fa-layer-group',  color: '#C98A3D' },
+  animal:    { name: 'حيوان وبيطري',     ic: 'fa-cow',          color: '#F59E0B' },
+  onehealth: { name: 'الصحة الواحدة',    ic: 'fa-globe',        color: '#22C55E' },
+  platform:  { name: 'منصات عربية',      ic: 'fa-compass',      color: '#FFC107' },
+  saved:     { name: 'المحفوظة',        ic: 'fa-heart',        color: '#EF4444' }
+};
+const COURSES = [
+  { t: 'مقدمة في البيولوجيا', en: 'Introduction to Biology (7.00x)', prov: 'MITx Online', cat: 'bio', lang: 'en', ic: 'fa-dna', note: 'مجاني بدون شهادة', url: 'https://mitxonline.mit.edu/courses/course-v1:MITxT+7.00x/' },
+  { t: 'استعد لعلم الأحياء', en: 'Getting up to Speed in Biology', prov: 'MIT Open Learning Library', cat: 'bio', lang: 'en', ic: 'fa-book-open', note: 'كورس تمهيدي', url: 'https://openlearninglibrary.mit.edu/courses/course-v1:OCW+Pre-7.01+1T2020/about' },
+  { t: 'مقدمة في البيولوجيا', en: 'Introduction to Biology', prov: 'Great Learning', cat: 'bio', lang: 'en', ic: 'fa-circle-play', url: 'https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-biology' },
+  { t: 'كورس الأحياء', en: 'BIO101: Introduction to Molecular and Cellular Biology', prov: 'Saylor Academy', cat: 'bio', lang: 'en', ic: 'fa-book-open', url: 'https://learn.saylor.org/course/BIO101' },
+  { t: 'أقسام كلية الزراعة', prov: 'معارف', cat: 'bio', lang: 'ar', ic: 'fa-graduation-cap', url: 'https://www.m3aarf.com/certificate/26307/أقسام-كلية-الزراعة-video' },
+  { t: 'أكاديمية خان بالعربي', prov: 'Khan Academy', cat: 'bio', lang: 'ar', ic: 'fa-chalkboard-user', note: 'شروحات مجانية في كل العلوم', url: 'https://ar.khanacademy.org' },
+  { t: 'الكيمياء الحيوي لطلاب الزراعة', prov: 'معارف', cat: 'biochem', lang: 'ar', ic: 'fa-flask-vial', url: 'https://www.m3aarf.com/certificate/26269/الكيمياء-الحيوي-لطلاب-زراعة-video' },
+  { t: 'أساسيات الكيمياء الحيوية', prov: 'معارف', cat: 'biochem', lang: 'ar', ic: 'fa-flask', url: 'https://www.m3aarf.com/certificate/22636/أساسيات-الكيمياء-الحيوية-video' },
+  { t: 'مقدمة في علم الوراثة والتطور', en: 'Introduction to Genetics and Evolution', prov: 'Duke • Coursera', cat: 'gen', lang: 'en', ic: 'fa-code-branch', url: 'https://www.coursera.org/learn/genetics-evolution' },
+  { t: 'مقدمة في علم الأحياء الدقيقة', en: 'Small and Mighty: Introduction to Microbiology', prov: 'Reading • FutureLearn', cat: 'micro', lang: 'en', ic: 'fa-bacteria', url: 'https://futurelearn.com/courses/introduction-to-microbiology' },
+  { t: 'الأحياء الدقيقة وتشخيص المعمل', en: 'Microbiology & Lab Diagnostics', prov: 'Great Learning', cat: 'micro', lang: 'en', ic: 'fa-microscope', url: 'https://www.mygreatlearning.com/academy/learn-for-free/courses/microbiology-lab-diagnostics' },
+  { t: 'علم الأحياء الدقيقة', prov: 'معارف', cat: 'micro', lang: 'ar', ic: 'fa-bacterium', url: 'https://www.m3aarf.com/certificate/21586/علم-الأحياء-الدقيقة-video' },
+  { t: 'علم التربة', en: 'Soil Science', prov: 'Lancaster • FutureLearn', cat: 'soil', lang: 'en', ic: 'fa-layer-group', url: 'https://futurelearn.com/courses/soils' },
+  { t: 'مقدمة في علوم التربة والتقنيات', en: 'Introduction to Soil Science and Technology', prov: 'Alison', cat: 'soil', lang: 'en', ic: 'fa-mountain', url: 'https://alison.com/course/introduction-to-soil-science-and-technology' },
+  { t: 'الإدارة المستدامة لحياة التربة', en: 'Sustainable Soil Management: Soil Life', prov: 'Wageningen • edX', cat: 'soil', lang: 'en', ic: 'fa-leaf', url: 'https://www.edx.org/course/sustainable-soil-management-soil-life-wageningenx-soilx' },
+  { t: 'العلوم الزراعية وإدارة المزرعة', en: 'Agricultural Science and Farm Management', prov: 'Great Learning', cat: 'soil', lang: 'en', ic: 'fa-tractor', url: 'https://www.mygreatlearning.com/academy/learn-for-free/courses/agricultural-science-and-farm-management' },
+  { t: 'زراعة النباتات العطرية والطبية', prov: 'معارف', cat: 'soil', lang: 'ar', ic: 'fa-seedling', url: 'https://www.m3aarf.com/certificate/23926/زراعة-النباتات-العطرية-والطبية-video' },
+  { t: 'مقدمة في العلوم الحيوانية', en: 'Introduction to Animal Science', prov: 'Alison', cat: 'animal', lang: 'en', ic: 'fa-paw', url: 'https://alison.com/en/course/introduction-to-animal-science' },
+  { t: 'سلوك الحيوان ورفاهيته', en: 'Animal Behaviour and Welfare', prov: 'Edinburgh • Coursera', cat: 'animal', lang: 'en', ic: 'fa-heart', url: 'https://www.coursera.org/learn/animal-welfare' },
+  { t: 'علوم الثروة الحيوانية', en: 'Livestock Science 101', prov: 'FutureLearn', cat: 'animal', lang: 'en', ic: 'fa-cow', url: 'https://futurelearn.com/courses/livestock-science-101' },
+  { t: 'كورس العناية بالخيول', en: 'The Horse Course', prov: 'Florida • Coursera', cat: 'animal', lang: 'en', ic: 'fa-horse', url: 'https://www.coursera.org/learn/horse-care' },
+  { t: 'مقدمة في فسيولوجيا الحيوان', en: 'Introductory Animal Physiology', prov: 'SWAYAM', cat: 'animal', lang: 'en', ic: 'fa-heart-pulse', url: 'https://classcentral.com/course/swayam-introductory-animal-physiology-380859' },
+  { t: 'الطب البيطري', prov: 'معارف', cat: 'animal', lang: 'ar', ic: 'fa-stethoscope', url: 'https://www.m3aarf.com/certificate/6828/الطب-البيطري-video' },
+  { t: 'طرق رعاية حيوانات المزرعة', prov: 'معارف', cat: 'animal', lang: 'ar', ic: 'fa-hand-holding-heart', url: 'https://www.m3aarf.com/certificate/26618/طرق-رعاية-حيوانات-المزرعة-video' },
+  { t: 'تربية ورعاية حيوانات المزرعة', prov: 'معارف', cat: 'animal', lang: 'ar', ic: 'fa-cow', note: 'حوالي 16 ساعة', url: 'https://www.m3aarf.com/certificate/27034/تربية-ورعاية-حيوانات-المزرعة-video' },
+  { t: 'كورس الصحة الواحدة', en: 'One Health Course', prov: 'FAO', cat: 'onehealth', lang: 'en', ic: 'fa-globe', url: 'https://www.fao.org/one-health/resources/one-health-course/en' },
+  { t: 'الصحة الواحدة', en: 'One Health', prov: 'Basel • FutureLearn', cat: 'onehealth', lang: 'en', ic: 'fa-globe', url: 'https://www.futurelearn.com/courses/one-health' },
+  { t: 'منصة إدراك', prov: 'إدراك', cat: 'platform', lang: 'ar', ic: 'fa-compass', note: 'منصة عربية فيها كورسات متعددة', url: 'https://www.edraak.org' },
+  { t: 'أكاديمية FAO للتعلم الإلكتروني', prov: 'FAO', cat: 'platform', lang: 'ar', ic: 'fa-earth-africa', note: 'كورسات زراعية بالعربي', url: 'https://elearning.fao.org/?lang=ar' },
+  { t: 'منصة FAO Agora', prov: 'FAO', cat: 'platform', lang: 'ar', ic: 'fa-landmark', note: 'بالعربية', url: 'https://www.fao.org/agora/ar/home' },
+  { t: 'بنك المعرفة المصري', prov: 'EKB', cat: 'platform', lang: 'ar', ic: 'fa-book', note: 'مرجع علمي مصري شامل', url: 'http://www.ekb.eg' }
+];
+
+const normAr = s => (s || '').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+let courseCat = 'all', courseLang = 'all';
+let savedCourses = store.get('courseSaves', {});
+
+function buildCatChips() {
+  const wrap = $('#catChips');
+  wrap.innerHTML = '';
+  Object.entries(CATS).forEach(([key, c]) => {
+    const cnt = key === 'all' ? COURSES.length
+      : key === 'saved' ? Object.values(savedCourses).filter(Boolean).length
+      : COURSES.filter(x => x.cat === key).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat-chip' + (courseCat === key ? ' active' : '');
+    b.dataset.cat = key;
+    b.innerHTML = `<i class="fa-solid ${c.ic}" style="color:${key === 'all' || key === 'saved' ? '' : c.color}"></i> ${c.name} <span class="cnt">${cnt}</span>`;
+    b.addEventListener('click', () => { courseCat = key; Sound.click(); buildCatChips(); renderCourses(); });
+    wrap.appendChild(b);
   });
-  sync();
+}
+
+function courseCardHTML(c, i) {
+  const cat = CATS[c.cat], saved = !!savedCourses[i];
+  return `
+  <article class="course-card" style="--cc:${cat.color}" data-i="${i}">
+    <a class="cc-link" href="${c.url}" target="_blank" rel="noopener noreferrer" aria-label="افتح كورس: ${c.t} — ${c.prov}"></a>
+    <div class="cc-top">
+      <span class="cc-ic"><i class="fa-solid ${c.ic}"></i></span>
+      <div class="cc-badges">
+        <span class="cc-badge ${c.lang}">${c.lang === 'ar' ? 'عربي' : 'English'}</span>
+        <span class="cc-badge free">مجاني</span>
+      </div>
+      <button type="button" class="cc-save ${saved ? 'on' : ''}" data-save="${i}" title="حفظ الكورس" aria-label="حفظ ${c.t} في المفضلة"><i class="${saved ? 'fa-solid' : 'fa-regular'} fa-heart"></i></button>
+    </div>
+    <h4 class="cc-title">${c.t}</h4>
+    ${c.en ? `<div class="cc-en">${c.en}</div>` : ''}
+    ${c.note ? `<div class="cc-note"><i class="fa-solid fa-circle-info"></i> ${c.note}</div>` : ''}
+    <div class="cc-foot">
+      <span class="cc-provider">${c.prov}</span>
+      <span class="cc-open">ابدأ الكورس <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+    </div>
+  </article>`;
+}
+
+function renderCourses() {
+  const q = normAr($('#courseSearch').value.trim());
+  let shown = 0;
+  $$('#coursesGrid .course-card').forEach(card => {
+    const i = +card.dataset.i, c = COURSES[i];
+    const matchCat = courseCat === 'all' || (courseCat === 'saved' ? !!savedCourses[i] : c.cat === courseCat);
+    const matchLang = courseLang === 'all' || c.lang === courseLang;
+    const hay = normAr([c.t, c.en || '', c.prov, c.note || '', CATS[c.cat].name].join(' '));
+    const show = matchCat && matchLang && (!q || hay.includes(q));
+    card.hidden = !show;
+    if (show) shown++;
+  });
+  $('#coursesGrid').style.display = shown ? 'grid' : 'none';
+  $('#coursesEmpty').classList.toggle('show', !shown);
+  $('#courseCount').innerHTML = shown === COURSES.length
+    ? `إجمالي <b>${COURSES.length}</b> كورس مجاني في <b>8</b> تخصصات — من <b>${new Set(COURSES.map(x => x.prov)).size}</b> منصة وجامعة`
+    : `بيُعرض <b>${shown}</b> من <b>${COURSES.length}</b> كورس`;
+}
+
+$('#coursesGrid').innerHTML = COURSES.map(courseCardHTML).join('');
+buildCatChips();
+renderCourses();
+
+$('#courseSearch').addEventListener('input', renderCourses);
+$('#langSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  courseLang = b.dataset.lang;
+  $$('#langSeg button').forEach(x => x.classList.toggle('active', x === b));
+  Sound.click(); renderCourses();
+});
+$('#coursesReset').addEventListener('click', () => {
+  $('#courseSearch').value = ''; courseCat = 'all'; courseLang = 'all';
+  $$('#langSeg button').forEach(x => x.classList.toggle('active', x.dataset.lang === 'all'));
+  buildCatChips(); renderCourses(); Sound.click();
 });
 
-/* ---------- 15) زر "ابنّني لما الكورسات تنزل" ---------- */
-$('#notifyBtn').addEventListener('click', () => {
-  if (store.get('notifyCourses', false)) {
-    toast('info', 'مسجّل بالفعل ✅ هنبلّغك فور الإضافة');
-    return;
-  }
-  store.set('notifyCourses', true);
-  Sound.notify();
-  if (window.Swal) Swal.fire({
-    icon: 'success', title: 'تم التسجيل 🌟',
-    text: 'هنفعّل الإشعار فور إضافة أول كورس — تابع المنصة!',
-    confirmButtonText: 'تمام', confirmButtonColor: '#0F5132'
+/* أرقام حقيقية: مزامنة الإحصائيات وعدّاد التيكر مع بيانات الكورسات الفعلية — مش أرقام وهمية */
+(function syncRealNumbers(){
+  const nCats = Object.keys(CATS).filter(k => k !== 'all' && k !== 'saved').length;
+  const nProv = new Set(COURSES.map(x => x.prov)).size;
+  const vals = [[COURSES.length, ''], [nCats, ''], [nProv, '+']];
+  $$('.stats-grid .stat-num').forEach((el, i) => {
+    if (!vals[i]) return;
+    el.dataset.count = vals[i][0]; el.dataset.suffix = vals[i][1];
   });
+  $$('.tick-cnt').forEach(el => el.textContent = COURSES.length);
+})();
+$('#coursesGrid').addEventListener('click', e => {
+  const b = e.target.closest('.cc-save'); if (!b) return;
+  e.preventDefault();
+  const i = +b.dataset.save;
+  if (savedCourses[i]) delete savedCourses[i]; else savedCourses[i] = true;
+  store.set('courseSaves', savedCourses);
+  b.classList.toggle('on', !!savedCourses[i]);
+  b.innerHTML = `<i class="${savedCourses[i] ? 'fa-solid' : 'fa-regular'} fa-heart"></i>`;
+  Sound.click();
+  buildCatChips();
+  if (courseCat === 'saved') renderCourses();
 });
 
-/* ---------- 16) المساعد الذكي «رفيق الزراعة» ---------- */
+/* ---------- 16) المساعد الزراعي الآلي «رفيق الزراعة» ---------- */
 const CHAT_REPLIES = [
   { k: ['سماد', 'تسميد', 'نيتروجين', 'npk', 'يوريا', 'فوسفور', 'بوتاسيوم'],
     r: '🌿 للتسميد المتوازن: ابدأ بتحليل تربة، ثم افتح «حاسبة السماد الذكية» في قسم المختبرات فوق 👆 وحدد محصولك ومساحتك — هتقولك كمية اليوريا والسوبر فوسفات والبوتاسيوم بالكيلو بالظبط.' },
@@ -1368,7 +1512,7 @@ const CHAT_REPLIES = [
   { k: ['قمح', 'ذرة', 'طماطم', 'بطاطس', 'محصول', 'بذور', 'شتلات', 'نخيل'],
     r: '🌾 لكل محصول ظروفه: المواعيد والكميات بتختلف حسب المنطقة والتربة. جرّب حاسبة السماد لتحديد الاحتياجات، ولو عندك سؤال أدق اكتبه هنا بالتفصيل (المحصول + المنطقة + المشكلة).' },
   { k: ['مرحبا', 'سلام', 'ازيك', 'إزيك', 'اهلا', 'أهلا', 'هاي', 'صباح', 'مساء'],
-    r: 'أهلاً بيك يا صديقي 🌱 أنا رفيقك الزراعي الذكي — اسألني عن التسميد، الري، أمراض النبات، أو أي مشكلة في مزرعتك!' }
+    r: 'أهلاً بيك يا صديقي 🌱 أنا رفيقك الزراعي الآلي — اسألني عن التسميد، الري، أمراض النبات، أو أي مشكلة في مزرعتك!' }
 ];
 const CHAT_DEFAULT = 'سؤال ممتاز! 🌱 أهم النصائح: راقب نباتاتك يوميًا، حافظ على تسميد متوازن، ولا تسقِ إلا عند الحاجة. (أنا حاليًا في وضع المحاكاة — سيتم ربطي بنموذج ذكاء اصطناعي حقيقي قريبًا).';
 const SUGGS = ['كيف أسمّد القمح؟', 'متى أسقي الطماطم؟', 'أوراق نباتي تصفرت', 'إزاي أحسّن تربتي؟'];
@@ -1437,7 +1581,7 @@ const FAB_OPEN = '<i class="fa-solid fa-xmark"></i>';
 function welcomeIfEmpty() {
   if ($('#chatMsgs').children.length) return;
   if (chatHistory.length) chatHistory.forEach(m => pushMsg(m.role, m.text, false));
-  else pushMsg('bot', 'أهلاً بيك في رفيق الزراعة 🌱 أنا مساعدك الذكي — اسألني عن التسميد، الري، أمراض النبات، أو أي حاجة في مزرعتك!', false);
+  else pushMsg('bot', 'أهلاً بيك في رفيق الزراعة 🌱 أنا مساعدك الزراعي الآلي — اسألني عن التسميد، الري، أمراض النبات، أو أي حاجة في مزرعتك!', false);
 }
 chatFab.addEventListener('click', () => {
   Sound.click();
