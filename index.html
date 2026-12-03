@@ -1167,7 +1167,7 @@ footer.app-footer{border-top:1px solid var(--border-color);background:var(--bg-c
   </div>
 </footer>
 
-<button class="chat-fab" id="chatFab" title="المساعد الآلي">
+<button class="chat-fab" id="chatFab" title="المساعد الذكي">
   <i class="fa-solid fa-comment-dots"></i>
   <span class="fab-dot"></span>
 </button>
@@ -1176,8 +1176,8 @@ footer.app-footer{border-top:1px solid var(--border-color);background:var(--bg-c
   <div class="chat-head">
     <div class="ch-ic"><i class="fa-solid fa-robot"></i></div>
     <div>
-      <b>المساعد الآلي</b>
-      <small><i class="fa-solid fa-circle"></i> يجيب فورًا — لكنه آلي وليس بديلًا عن الطبيب البيطري</small>
+      <b>المساعد الذكي</b>
+      <small><i class="fa-solid fa-circle"></i> بيجاوب أي سؤال في الزراعة والبيطرة — مش بديل عن الطبيب البيطري</small>
     </div>
     <button class="chat-close" id="chatClose"><i class="fa-solid fa-xmark"></i></button>
   </div>
@@ -2507,13 +2507,15 @@ function renderInterview() {
   }));
 }
 
-/* ---------- المساعد الآلي ---------- */
+/* ---------- المساعد الذكي ---------- */
 function initChat() {
   const panel = $('#chatPanel'), msgs = $('#chatMsgs');
-  const open = () => { panel.classList.add('open'); $('#chatInput').focus(); if (!msgs.children.length) botSay('أهلاً بيك في المساعد الآلي — اسألني عن: الجرعات، التسميد NPK، FCR، برامج التحصين، توافق الخلطات، فترات السحب.\n\nملاحظة مهمة: أنا آلي مبنى على قواعد — للأمراض الحقيقية استشارة الطبيب البيطري هي الأداة الصح.', true); };
+  const history = [];            // سياق المحادثة لآخر الرسائل
+  let busy = false;
+  const open = () => { panel.classList.add('open'); $('#chatInput').focus(); if (!msgs.children.length) botSay('أهلاً بيك في المساعد الذكي — اسألني عن أي حاجة في الزراعة أو البيطرة: أمراض وعلاج، أدوية وجرعات، أعلاف وتغذية، دواجن ومواشي وأسماك، محاصيل وتسميد وري وآفات — وبوجهك لأدوات الموقع (الحاسبات، توافق الخلطات، برامج التحصين، محاكي الحالات) لما تكون أنسب حل.\n\nملاحظة: الإجابات تعليمية استرشادية — أي حالة حقيقية قرارها النهائي للطبيب البيطري.', true); };
   $('#chatFab').addEventListener('click', () => panel.classList.contains('open') ? panel.classList.remove('open') : open());
   $('#chatClose').addEventListener('click', () => panel.classList.remove('open'));
-  const suggestions = ['حاسبة الجرعات؟', 'برنامج تحصين تسمين؟', 'توافق نترات كالسيوم؟', 'FCR ممتاز كام؟'];
+  const suggestions = ['حاسبة الجرعات؟', 'برنامج تحصين تسمين؟', 'توافق نترات كالسيوم؟', 'أسباب هبوط إنتاج البيض؟'];
   $('#chatSuggest').innerHTML = suggestions.map(s => '<button>' + s + '</button>').join('');
   $$('#chatSuggest button').forEach(b => b.addEventListener('click', () => { $('#chatInput').value = b.textContent; sendChat(); }));
   const send = () => sendChat();
@@ -2543,14 +2545,66 @@ function initChat() {
       msgs.scrollTop = msgs.scrollHeight;
     }
   }
+  function botHTML(h) {
+    const el = document.createElement('div');
+    el.className = 'msg bot';
+    el.innerHTML = h;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function mdLite(s) {
+    let h = String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    h = h.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+    h = h.replace(/^\s*#{1,6}\s*(.+)$/gm, '<b>$1</b>');
+    h = h.replace(/^\s*[-*•]\s+(.+)$/gm, '• $1');
+    return h;
+  }
+  function remember(role, content) {
+    history.push({ role, content });
+    if (history.length > 12) history.splice(0, history.length - 12);
+  }
+  async function askAI() {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 50000);
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-10) }),
+        signal: ctrl.signal
+      });
+      const data = await res.json().catch(() => null);
+      return (data && data.ok && data.reply) ? data.reply : null;
+    } catch (e) { return null; } finally { clearTimeout(timer); }
+  }
   function sendChat() {
     const val = $('#chatInput').value.trim();
-    if (!val) return;
+    if (!val || busy) return;
     $('#chatInput').value = '';
     userSay(val);
     const low = val.toLowerCase();
-    const hit = CHAT_KB.find(rule => rule.k.some(kw => low.includes(kw.toLowerCase())));
-    setTimeout(() => botSay(hit ? hit.a : CHAT_FALLBACK), 350);
+    // تحية/شكر → رد فوري بدون ذكاء اصطناعي
+    if (/^(هاي|هلا|أهلا|اهلا|السلام عليكم|سلام|شكرا|شكرًا|تمام|ماشي|أوك|اوكي|ok|hi|hello)[\s!.،؟]*$/i.test(val)) {
+      const g = 'وعليكم السلام — اتفضل اسأل عن أي حاجة في الزراعة أو البيطرة، أو جرب كلمة زي "جرعة" و"تحصين" و"خلط" لأدوات الموقع.';
+      remember('user', val); remember('assistant', g);
+      setTimeout(() => botSay(g, true), 200);
+      return;
+    }
+    busy = true;
+    remember('user', val);
+    const dots = document.createElement('div');
+    dots.className = 'msg bot';
+    dots.textContent = '… بيجهز الإجابة';
+    msgs.appendChild(dots);
+    msgs.scrollTop = msgs.scrollHeight;
+    askAI().then(reply => {
+      dots.remove();
+      if (reply) { botHTML(mdLite(reply)); remember('assistant', reply); return; }
+      // المساعد الذكي غير متاح (أوفلاين / فتح من ملف) → قاعدة الموقع كاحتياطي
+      const hit = CHAT_KB.find(rule => rule.k.some(kw => low.includes(kw.toLowerCase())));
+      const fb = hit ? hit.a + '\n\n(وضع بدون إنترنت — الإجابات الكاملة الذكية لما تكون متصل بالرابط الرئيسي)' : CHAT_FALLBACK;
+      botSay(fb, true);
+    }).finally(() => { busy = false; });
   }
 }
 
